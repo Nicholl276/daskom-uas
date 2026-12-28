@@ -1,6 +1,12 @@
 # Web Kelompok — UAS Dasar Komputasi
 
-Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk tugas UAS mata kuliah Dasar Komputasi. Dibuat sederhana menggunakan HTML dan CSS tanpa framework maupun build tool.
+Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk tugas UAS mata kuliah Dasar Komputasi. Dibuat sederhana menggunakan HTML dan CSS tanpa framework, build tool, maupun JavaScript.
+
+- **Repo:** [Nicholl276/daskom-uas](https://github.com/Nicholl276/daskom-uas)
+- **Anggota Kelompok:**
+  1. Raka Ramadhanu Suryansyah
+  2. Nicho Kurnia Adi Nugroho
+  3. Pandhutanaya Sultanul Atsiil
 
 ## Fitur
 
@@ -8,7 +14,7 @@ Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk 
 - **Header** dengan background awan biru (`awanbiru.jpg`) dan judul "Web Kelompok" di semua halaman.
 - **Navbar** yang sama di kelima halaman: Home, Profil Anggota, Buku Tamu, Jadwal Kuliah, Gallery.
 - **Halaman Home** berisi profil singkat Udinus: apa itu Udinus, sejarah, lokasi kampus, fakultas, dan kontak.
-- **Halaman Profil Anggota** (`riwayat-hidup.html`) berisi biodata, makanan kesukaan, dan hobby dari 3 anggota kelompok.
+- **Halaman Profil Anggota** (`riwayat-hidup.html`) berisi biodata, makanan kesukaan, dan hobby lengkap dari 3 anggota kelompok.
 - **Halaman Buku Tamu** berisi form isian tamu yang sudah dirapikan.
 - **Halaman Jadwal Kuliah** berisi jadwal kuliah Semester 1 dalam satu tabel memanjang (Senin–Jumat).
 - **Halaman Gallery** (`gallery.html`) berisi 10 foto kampus Udinus dalam grid kartu bergambar.
@@ -67,9 +73,13 @@ Di dalam tiap kartu, biodata dan bagian makanan/hobby dipisahkan oleh `<hr color
 
 Data anggota saat ini:
 
-1. **Anggota 1** — Raka Ramadhanu Suryansyah (lengkap).
-2. **Anggota 2** — Nicho Kurnia Adi Nugroho (lengkap).
-3. **Anggota 3** — masih placeholder (`......................`) untuk diisi.
+| Anggota | Nama | Foto |
+|---------|------|------|
+| Anggota 1 | Raka Ramadhanu Suryansyah | `img/A11.2026.16944.jpg` |
+| Anggota 2 | Nicho Kurnia Adi Nugroho | `img/A11.2026.16943.jpg` |
+| Anggota 3 | Pandhutanaya Sultanul Atsiil | `img/A11.2026.16942.jpeg` |
+
+Semua data ketiga anggota sudah terisi lengkap (biodata, makanan kesukaan, dan hobby).
 
 ### `buku-tamu.html`
 
@@ -124,7 +134,7 @@ Halaman **Gallery Udinus** menampilkan 10 foto kampus dalam grid responsif (`.ga
 7. Laboratorium Komputer Udinus (`img/galeri/laboratorium.webp`)
 8. Studio Animasi & Broadcasting Udinus (`img/galeri/studio-animasi.webp`)
 9. Gedung F (`img/galeri/gedung-f.webp`)
-10. Coding Workshop / Bengkel Koding (`img/galeri/bengkel-koding.webp`)
+10. Coding Workshop (Bengkel Koding) (`img/galeri/bengkel-koding.webp`)
 
 ### `awanbiru.jpg`
 
@@ -138,9 +148,21 @@ Foto gedung Kampus Udinus Semarang yang ditampilkan di galeri halaman `home.html
 
 Foto halaman/kawasan Kampus Udinus Semarang yang ditampilkan di galeri halaman `home.html` (diambil dari situs resmi Udinus).
 
+### `img/A11.2026.16944.jpg`
+
+Foto anggota 1 (Raka Ramadhanu Suryansyah) yang dipakai di `riwayat-hidup.html`.
+
 ### `img/A11.2026.16943.jpg`
 
 Foto anggota 2 (Nicho Kurnia Adi Nugroho) yang dipakai di `riwayat-hidup.html`.
+
+### `img/A11.2026.16942.jpeg`
+
+Foto anggota 3 (Pandhutanaya Sultanul Atsiil) yang dipakai di `riwayat-hidup.html`.
+
+### `img/galeri/`
+
+Kumpulan 8 foto kampus Udinus (format `.webp`) yang dipakai di halaman `gallery.html`.
 
 ### `README.md`
 
@@ -155,3 +177,5 @@ Dokumentasi proyek ini.
 ## Catatan
 
 - Foto seluruh anggota sudah tersedia: Anggota 1 (`img/A11.2026.16944.jpg`), Anggota 2 (`img/A11.2026.16943.jpg`), dan Anggota 3 (`img/A11.2026.16942.jpeg`).
+- Data ketiga anggota sudah terisi lengkap.
+- Seluruh halaman memakai HTML dan CSS murni (tanpa JavaScript); lightbox gallery memanfaatkan CSS `:target`.
