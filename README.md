@@ -3,6 +3,7 @@
 Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk tugas UAS mata kuliah Dasar Komputasi. Dibuat sederhana menggunakan HTML dan CSS tanpa framework, build tool, maupun JavaScript.
 
 - **Repo:** [Nicholl276/daskom-uas](https://github.com/Nicholl276/daskom-uas)
+- **Live Demo:** <https://nicholl276.github.io/daskom-uas/>
 - **Anggota Kelompok:**
   1. Raka Ramadhanu Suryansyah
   2. Nicho Kurnia Adi Nugroho
@@ -23,6 +24,7 @@ Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk 
 
 ```text
 daskom-uas/
+├── index.html
 ├── home.html
 ├── riwayat-hidup.html
 ├── buku-tamu.html
@@ -48,6 +50,10 @@ daskom-uas/
 ```
 
 ## Penjelasan File
+
+### `index.html`
+
+Halaman pembuka untuk root URL GitHub Pages. Berisi redirect otomatis (`meta refresh`) ke `home.html`, sehingga pengunjung yang membuka <https://nicholl276.github.io/daskom-uas/> langsung diarahkan ke halaman Home.
 
 ### `home.html`
 
@@ -168,10 +174,25 @@ Kumpulan 8 foto kampus Udinus (format `.webp`) yang dipakai di halaman `gallery.
 
 Dokumentasi proyek ini.
 
+## Hosting
+
+Website ini di-hosting secara gratis menggunakan **GitHub Pages**:
+
+- **URL:** <https://nicholl276.github.io/daskom-uas/>
+- **Sumber deploy:** branch `main`, folder root (`/`)
+- **Update otomatis:** setiap `git push` ke branch `main` akan otomatis memperbarui tampilan website dalam beberapa menit.
+
 ## Cara Menjalankan
 
+### Lewat internet (hosting)
+
+1. Buka <https://nicholl276.github.io/daskom-uas/> di browser.
+2. Navigasi ke halaman lain lewat navbar.
+
+### Secara lokal
+
 1. Clone atau download repository ini.
-2. Buka file `home.html` di browser (klik dua kali), atau jalankan lewat ekstensi Live Server.
+2. Buka file `home.html` (atau `index.html`) di browser (klik dua kali), atau jalankan lewat ekstensi Live Server.
 3. Navigasi ke halaman lain lewat navbar.
 
 ## Catatan
