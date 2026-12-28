@@ -1,11 +1,16 @@
 <html>
 <head>
-	<title>Riwayat Hidup</title>
+	<title>Profil Anggota</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 	<style>
 		* {  box-sizing: border-box;
 		}
 		body {
-		  margin: 0;}
+		  margin: 0;
+		  font-family: 'Poppins', 'Segoe UI', Arial, Helvetica, sans-serif;
+		}
 		/* Style the header */
 		.header {
 		  background-color: #79c3f7;
@@ -19,7 +24,7 @@
 		/* Style the top navigation bar */
 		.topnav {
 		  overflow: hidden;
-		  background-color: #333;
+		  background-color: #1f4e79;
 		}
 		/* Style the topnav links */
 		.topnav a {
@@ -32,23 +37,69 @@
 		}
 		/* Change color on hover */
 		.topnav a:hover {
-		  background-color: #ddd;
-		  color: black;
+		  background-color: #79c3f7;
+		  color: #0d3b66;
 		}
-		/* Style bagian riwayat hidup (rata kiri) */
+		/* Style halaman profil anggota */
+		h2.judul-halaman {
+		  text-align: center;
+		  margin: 20px 0 5px;
+		}
+		/* Daftar profil anggota tampil sejajar (side by side) */
+		.daftar-profil {
+		  display: flex;
+		  flex-wrap: wrap;
+		  gap: 20px;
+		  padding: 20px;
+		  align-items: stretch;
+		}
+		/* Kartu tiap anggota */
 		.riwayat {
+		  flex: 1 1 320px;
+		  min-width: 0;
 		  text-align: left;
 		  padding: 20px;
+		  background-color: #f9fbfd;
+		  border: 1px solid #c9dcec;
+		  border-radius: 10px;
 		}
+		/* Foto profil bulat (lingkaran) */
 		.riwayat img {
 		  display: block;
-		  margin-bottom: 15px;
+		  width: 140px;
+		  height: 140px;
+		  object-fit: cover;
+		  object-position: center 20%;
+		  border-radius: 50%;
+		  border: 3px solid #79c3f7;
+		  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+		  margin: 0 auto 15px;
 		}
-		/* Garis pemisah antar anggota: tanda "=" penuh selebar halaman */
-		.garis-pemisah {
-		  margin: 15px 0;
+		/* Tabel biodata anggota */
+		.biodata {
+		  width: 100%;
+		  border-collapse: collapse;
+		  font-size: 14px;
+		  margin-bottom: 10px;
+		}
+		.biodata td {
+		  padding: 2px 0;
+		  vertical-align: top;
+		}
+		.biodata td:first-child {
+		  width: 92px;
 		  white-space: nowrap;
-		  overflow: hidden;
+		}
+		.riwayat h3 {
+		  margin: 14px 0 6px;
+		}
+		.riwayat ul,
+		.riwayat ol {
+		  margin: 0;
+		}
+		/* Warna font judul "Web Kelompok" */
+		.header h1 {
+		  color: #0d3b66;
 		}
 		</style>
 		</head>
@@ -61,36 +112,39 @@
 		<div class="topnav">
 			<center>
 				<a href="home.html">Home</a>
-				<a href="riwayat-hidup.html">Riwayat Hidup</a>
+				<a href="riwayat-hidup.html">Profil Anggota</a>
 				<a href="buku-tamu.html">Buku Tamu</a>
 				<a href="jadwal-kuliah.html">Jadwal Kuliah</a>
+				<a href="gallery.html">Gallery</a>
 			</center>
 		</div>
 
+<h2 class="judul-halaman">Profil Anggota</h2>
+
+<div class="daftar-profil">
+
 <!-- ================= Anggota 1 ================= -->
 <div class="riwayat">
-	<img src="./A11.2026.16944.jpg" width="100" height="150" alt="Foto Raka Ramadhanu Suryansyah"/>
-	<pre>
-<font size=5>
-Nama      : Raka Ramadhanu Suryansyah
-Alamat    : Jl. Mugas Dalam No.5A
-RT/RW     : 04/01
-Kelurahan : Mugasari
-Kecamatan : Semarang Selatan
-Kota      : Semarang
-Tmp Lahir : Semarang
-Tgl Lahir : 24 September 2008
-No. HP    : 081225401222
-</font>
-</pre>
+	<img src="img/A11.2026.16944.jpg" alt="Foto Raka Ramadhanu Suryansyah"/>
+	<table class="biodata">
+		<tr><td>Nama</td><td>: Raka Ramadhanu Suryansyah</td></tr>
+		<tr><td>Alamat</td><td>: Jl. Mugas Dalam No.5A</td></tr>
+		<tr><td>RT/RW</td><td>: 04/01</td></tr>
+		<tr><td>Kelurahan</td><td>: Mugasari</td></tr>
+		<tr><td>Kecamatan</td><td>: Semarang Selatan</td></tr>
+		<tr><td>Kota</td><td>: Semarang</td></tr>
+		<tr><td>Tmp Lahir</td><td>: Semarang</td></tr>
+		<tr><td>Tgl Lahir</td><td>: 24 September 2008</td></tr>
+		<tr><td>No. HP</td><td>: 081225401222</td></tr>
+	</table>
 	<hr color=black>
-	<h2>Makanan Kesukaan</h2>
+	<h3>Makanan Kesukaan</h3>
 	<ul>
 		<li>Batagor</li>
 		<li>Mie Ayam</li>
 		<li>Rendang</li>
 	</ul>
-	<h2>Hobby</h2>
+	<h3>Hobby</h3>
 	<ol type="A">
 		<li>Volly</li>
 		<li>Bermain Game
@@ -104,32 +158,28 @@ No. HP    : 081225401222
 	</ol>
 </div>
 
-<p class="garis-pemisah">========================================================================================================================================================================================================</p>
-
-<!-- ================= Anggota 2 (silakan isi) ================= -->
+<!-- ================= Anggota 2 ================= -->
 <div class="riwayat">
-	<img src="img/A11.2026.16943.jpg" width="100" height="150" alt="Foto Anggota 2"/>
-	<pre>
-<font size=5>
-Nama      : Nicho Kurnia Adi Nugroho
-Alamat    : JL Peterongan Timur
-RT/RW     : 05/06
-Kelurahan : Peterongan
-Kecamatan : Semarang Selatan
-Kota      : Semarang
-Tmp Lahir : Semarang
-Tgl Lahir : 10 Januari 2008
-No. HP    : 081770570013
-</font>
-</pre>
-<hr color=black>
-	<h2>Makanan Kesukaan</h2>
+	<img src="img/A11.2026.16943.jpg" alt="Foto Anggota 2"/>
+	<table class="biodata">
+		<tr><td>Nama</td><td>: Nicho Kurnia Adi Nugroho</td></tr>
+		<tr><td>Alamat</td><td>: JL Peterongan Timur</td></tr>
+		<tr><td>RT/RW</td><td>: 05/06</td></tr>
+		<tr><td>Kelurahan</td><td>: Peterongan</td></tr>
+		<tr><td>Kecamatan</td><td>: Semarang Selatan</td></tr>
+		<tr><td>Kota</td><td>: Semarang</td></tr>
+		<tr><td>Tmp Lahir</td><td>: Semarang</td></tr>
+		<tr><td>Tgl Lahir</td><td>: 10 Januari 2008</td></tr>
+		<tr><td>No. HP</td><td>: 081770570013</td></tr>
+	</table>
+	<hr color=black>
+	<h3>Makanan Kesukaan</h3>
 	<ul>
 		<li>Nasi Goreng</li>
 		<li>Mie Ayam</li>
 		<li>Tahu Gimbal</li>
 	</ul>
-	<h2>Hobby</h2>
+	<h3>Hobby</h3>
 	<ol type="A">
 		<li>Nonton</li>
 		<li>Bermain Game
@@ -143,32 +193,28 @@ No. HP    : 081770570013
 	</ol>
 </div>
 
-<p class="garis-pemisah">========================================================================================================================================================================================================</p>
-
-<!-- ================= Anggota 3 (silakan isi) ================= -->
+<!-- ================= Anggota 3 ================= -->
 <div class="riwayat">
-	<img src="img/A11.2026.16942.jpeg" width="100" height="150" alt="Foto Anggota 3"/>
-	<pre>
-<font size=5>
-Nama      : Pandhutanaya Sultanul Atsiil
-Alamat    : JL ABU MIKRO'J
-RT/RW     : 04/03
-Kelurahan : Penggaron Kidul
-Kecamatan : Pedurungan
-Kota      : Semarang
-Tmp Lahir : Semarang
-Tgl Lahir : 23 Januari 2008
-No. HP    : 088212070727
-</font>
-</pre>
-<hr color=black>
-	<h2>Makanan Kesukaan</h2>
+	<img src="img/A11.2026.16942.jpeg" alt="Foto Anggota 3"/>
+	<table class="biodata">
+		<tr><td>Nama</td><td>: Pandhutanaya Sultanul Atsiil</td></tr>
+		<tr><td>Alamat</td><td>: JL ABU MIKRO'J</td></tr>
+		<tr><td>RT/RW</td><td>: 04/03</td></tr>
+		<tr><td>Kelurahan</td><td>: Penggaron Kidul</td></tr>
+		<tr><td>Kecamatan</td><td>: Pedurungan</td></tr>
+		<tr><td>Kota</td><td>: Semarang</td></tr>
+		<tr><td>Tmp Lahir</td><td>: Semarang</td></tr>
+		<tr><td>Tgl Lahir</td><td>: 23 Januari 2008</td></tr>
+		<tr><td>No. HP</td><td>: 088212070727</td></tr>
+	</table>
+	<hr color=black>
+	<h3>Makanan Kesukaan</h3>
 	<ul>
 		<li>Batagor</li>
 		<li>Mie Ayam</li>
 		<li>Rendang</li>
 	</ul>
-	<h2>Hobby</h2>
+	<h3>Hobby</h3>
 	<ol type="A">
 		<li>Volly</li>
 		<li>Bermain Game
@@ -180,6 +226,8 @@ No. HP    : 088212070727
 		<li>Membaca Novel</li>
 		<li>Riding</li>
 	</ol>
+</div>
+
 </div>
 
 </body>

@@ -1,0 +1,293 @@
+<html lang="id">
+<head>
+	<title>Gallery Udinus</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+	<style>
+		* {  box-sizing: border-box;
+		}
+		body {
+		  margin: 0;
+		  font-family: 'Poppins', 'Segoe UI', Arial, Helvetica, sans-serif;
+		}
+		/* Style the header */
+		.header {
+		  background-color: #79c3f7;
+		  background-image: url('awanbiru.jpg');
+		  background-size: 100% 100%;
+		  background-position: center;
+		  padding: 20px;
+		  text-align: center;
+		  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+		}
+		/* Warna font judul "Web Kelompok" */
+		.header h1 {
+		  color: #0d3b66;
+		}
+		/* Style the top navigation bar */
+		.topnav {
+		  overflow: hidden;
+		  background-color: #1f4e79;
+		}
+		/* Style the topnav links */
+		.topnav a {
+		  float: left;
+		  display: block;
+		  color: #f2f2f2;
+		  text-align: center;
+		  padding: 14px 16px;
+		  text-decoration: none;
+		}
+		/* Change color on hover */
+		.topnav a:hover {
+		  background-color: #79c3f7;
+		  color: #0d3b66;
+		}
+		/* Judul halaman gallery */
+		h2 {
+		  text-align: center;
+		  margin: 20px 0 5px;
+		}
+		.subjudul {
+		  text-align: center;
+		  font-size: 14px;
+		  color: #555555;
+		  margin: 0 0 10px;
+		  padding: 0 20px;
+		}
+		/* Grid foto gallery */
+		.galeri-grid {
+		  display: grid;
+		  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		  gap: 20px;
+		  max-width: 1200px;
+		  margin: 0 auto;
+		  padding: 20px;
+		}
+		.galeri-item {
+		  margin: 0;
+		  background-color: #f9fbfd;
+		  border: 1px solid #c9dcec;
+		  border-radius: 10px;
+		  overflow: hidden;
+		  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+		}
+		.galeri-item a {
+		  display: block;
+		}
+		.galeri-item img {
+		  display: block;
+		  width: 100%;
+		  height: 190px;
+		  object-fit: cover;
+		  transition: transform 0.3s ease;
+		  cursor: pointer;
+		}
+		.galeri-item:hover img {
+		  transform: scale(1.05);
+		}
+		.galeri-item figcaption {
+		  padding: 12px 14px;
+		  font-size: 13px;
+		  font-weight: 600;
+		  text-align: center;
+		  color: #0d3b66;
+		}
+		/* Lightbox: tampilan foto besar saat foto diklik (tanpa JavaScript, pakai :target) */
+		.lightbox {
+		  display: none;
+		  position: fixed;
+		  inset: 0;
+		  z-index: 1000;
+		  background-color: rgba(0, 0, 0, 0.85);
+		  padding: 30px;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		}
+		.lightbox:target {
+		  display: flex;
+		}
+		.lightbox-latar {
+		  position: absolute;
+		  inset: 0;
+		}
+		.lightbox img {
+		  position: relative;
+		  max-width: 90vw;
+		  max-height: 80vh;
+		  border-radius: 8px;
+		  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+		  object-fit: contain;
+		}
+		.lightbox-caption {
+		  position: relative;
+		  color: #ffffff;
+		  font-size: 16px;
+		  font-weight: 600;
+		  margin: 14px 0 0;
+		  text-align: center;
+		}
+		.lightbox-tutup {
+		  position: absolute;
+		  top: 15px;
+		  right: 25px;
+		  z-index: 2;
+		  color: #ffffff;
+		  font-size: 40px;
+		  font-weight: bold;
+		  line-height: 1;
+		  text-decoration: none;
+		}
+		.lightbox-tutup:hover {
+		  color: #79c3f7;
+		}
+		</style>
+		</head>
+		<body>
+		
+		<div class="header">
+			<h1 align=center> Web Kelompok</h1>
+		</div>
+		
+		<div class="topnav">
+			<center>
+				<a href="home.html">Home</a>
+				<a href="riwayat-hidup.html">Profil Anggota</a>
+				<a href="buku-tamu.html">Buku Tamu</a>
+				<a href="jadwal-kuliah.html">Jadwal Kuliah</a>
+				<a href="gallery.html">Gallery</a>
+			</center>
+		</div>
+
+<h2>Gallery Udinus</h2>
+<p class="subjudul">Kumpulan foto kampus Universitas Dian Nuswantoro</p>
+
+<div id="galeri" class="galeri-grid">
+	<figure class="galeri-item">
+		<a href="#foto-1">
+			<img src="fotoudinus.jpg" alt="Gedung utama Universitas Dian Nuswantoro">
+		</a>
+		<figcaption>Gedung Utama Udinus</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-2">
+			<img src="kampus-udinus.webp" alt="Halaman Kampus Udinus Semarang">
+		</a>
+		<figcaption>Halaman Kampus Udinus Semarang</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-3">
+			<img src="img/galeri/kampus-semarang.webp" alt="Gedung Kampus Udinus Semarang">
+		</a>
+		<figcaption>Gedung Kampus Udinus Semarang</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-4">
+			<img src="img/galeri/kampus-kediri.webp" alt="Kampus Udinus Kediri">
+		</a>
+		<figcaption>Kampus Udinus Kediri</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-5">
+			<img src="img/galeri/kampus-lombok.webp" alt="Kampus Udinus Lombok">
+		</a>
+		<figcaption>Kampus Udinus Lombok</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-6">
+			<img src="img/galeri/perpustakaan.webp" alt="Perpustakaan Udinus">
+		</a>
+		<figcaption>Perpustakaan Digital Udinus</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-7">
+			<img src="img/galeri/laboratorium.webp" alt="Laboratorium komputer Udinus">
+		</a>
+		<figcaption>Laboratorium Komputer Udinus</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-8">
+			<img src="img/galeri/studio-animasi.webp" alt="Studio Animasi dan Broadcasting Udinus">
+		</a>
+		<figcaption>Studio Animasi & Broadcasting Udinus</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-9">
+			<img src="img/galeri/gedung-f.webp" alt="Gedung F Udinus">
+		</a>
+		<figcaption>Gedung F</figcaption>
+	</figure>
+	<figure class="galeri-item">
+		<a href="#foto-10">
+			<img src="img/galeri/bengkel-koding.webp" alt="Coding Workshop Bengkel Koding Udinus">
+		</a>
+		<figcaption>Coding Workshop (Bengkel Koding)</figcaption>
+	</figure>
+</div>
+
+<!-- Lightbox untuk melihat foto dalam ukuran besar (murni CSS, tanpa JavaScript) -->
+<div id="foto-1" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="fotoudinus.jpg" alt="Gedung utama Universitas Dian Nuswantoro">
+	<p class="lightbox-caption">Gedung Utama Udinus</p>
+</div>
+<div id="foto-2" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="kampus-udinus.webp" alt="Halaman Kampus Udinus Semarang">
+	<p class="lightbox-caption">Halaman Kampus Udinus Semarang</p>
+</div>
+<div id="foto-3" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/kampus-semarang.webp" alt="Gedung Kampus Udinus Semarang">
+	<p class="lightbox-caption">Gedung Kampus Udinus Semarang</p>
+</div>
+<div id="foto-4" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/kampus-kediri.webp" alt="Kampus Udinus Kediri">
+	<p class="lightbox-caption">Kampus Udinus Kediri</p>
+</div>
+<div id="foto-5" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/kampus-lombok.webp" alt="Kampus Udinus Lombok">
+	<p class="lightbox-caption">Kampus Udinus Lombok</p>
+</div>
+<div id="foto-6" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/perpustakaan.webp" alt="Perpustakaan Udinus">
+	<p class="lightbox-caption">Perpustakaan Digital Udinus</p>
+</div>
+<div id="foto-7" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/laboratorium.webp" alt="Laboratorium komputer Udinus">
+	<p class="lightbox-caption">Laboratorium Komputer Udinus</p>
+</div>
+<div id="foto-8" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/studio-animasi.webp" alt="Studio Animasi dan Broadcasting Udinus">
+	<p class="lightbox-caption">Studio Animasi & Broadcasting Udinus</p>
+</div>
+<div id="foto-9" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/gedung-f.webp" alt="Gedung F Udinus">
+	<p class="lightbox-caption">Gedung F</p>
+</div>
+<div id="foto-10" class="lightbox">
+	<a class="lightbox-tutup" href="#galeri" title="Tutup">×</a>
+	<a class="lightbox-latar" href="#galeri" aria-label="Tutup lightbox"></a>
+	<img src="img/galeri/bengkel-koding.webp" alt="Coding Workshop Bengkel Koding Udinus">
+	<p class="lightbox-caption">Coding Workshop (Bengkel Koding)</p>
+</div>
+
+</body>
+</html>

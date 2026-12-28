@@ -1,11 +1,15 @@
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Form Buku Tamu</title>
     <style>
     * {  box-sizing: border-box;
     }
     body {
-      margin: 0;}
+      margin: 0;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;}
     /* Style the header */
     .header {
       background-color: #79c3f7;
@@ -19,7 +23,7 @@
     /* Style the top navigation bar */
     .topnav {
       overflow: hidden;
-      background-color: #333;
+      background-color: #1f4e79;
     }
     /* Style the topnav links */
     .topnav a {
@@ -32,8 +36,8 @@
     }
     /* Change color on hover */
     .topnav a:hover {
-      background-color: #ddd;
-      color: black;
+      background-color: #79c3f7;
+      color: #0d3b66;
     }
     /* Style judul dan form buku tamu */
     h2 {
@@ -48,7 +52,7 @@
       background-color: #f9fbfd;
       border: 1px solid #c9dcec;
       border-radius: 8px;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: inherit;
       font-size: 14px;
     }
     .form-row {
@@ -65,9 +69,11 @@
       color: #333333;
     }
     .form-row input[type="text"],
+    .form-row input[type="email"],
     .form-row select,
     .form-row textarea {
       flex: 1;
+      min-width: 0;
       padding: 7px 9px;
       border: 1px solid #b9cfe2;
       border-radius: 4px;
@@ -76,6 +82,7 @@
       background-color: #ffffff;
     }
     .form-row input[type="text"]:focus,
+    .form-row input[type="email"]:focus,
     .form-row select:focus,
     .form-row textarea:focus {
       outline: none;
@@ -128,6 +135,36 @@
     .btn-batal:hover {
       background-color: #cfd9e3;
     }
+    /* Warna font judul "Web Kelompok" */
+    .header h1 {
+      color: #0d3b66;
+    }
+    /* Tampilan form di layar HP */
+    @media (max-width: 600px) {
+      .form-container {
+        width: auto;
+        margin: 0 12px 30px;
+        padding: 20px;
+      }
+      .form-row {
+        flex-direction: column;
+      }
+      .form-label,
+      .form-row > label {
+        width: auto;
+        padding-top: 0;
+        margin-bottom: 5px;
+      }
+      .options {
+        padding-top: 0;
+      }
+      .form-row input[type="text"],
+      .form-row input[type="email"],
+      .form-row select,
+      .form-row textarea {
+        width: 100%;
+      }
+    }
     </style>
     </head>
     <body>
@@ -139,33 +176,34 @@
     <div class="topnav">
         <center>
             <a href="home.html">Home</a>
-            <a href="riwayat-hidup.html">Riwayat Hidup</a>
+            <a href="riwayat-hidup.html">Profil Anggota</a>
             <a href="buku-tamu.html">Buku Tamu</a>
             <a href="jadwal-kuliah.html">Jadwal Kuliah</a>
+            <a href="gallery.html">Gallery</a>
         </center>
     </div>
     
 <h2>Buku Tamu</h2>
 <div class="form-container">
-<form>
+<form action="buku-tamu.html" method="get">
     <div class="form-row">
         <label for="mnama">Nama Lengkap</label>
-        <input type="text" id="mnama" name="mnama" maxlength="35" placeholder="Masukkan nama lengkap">
+        <input type="text" id="mnama" name="mnama" maxlength="35" placeholder="Masukkan nama lengkap" required>
     </div>
     <div class="form-row">
         <span class="form-label">Jenis Kelamin</span>
         <div class="options">
-            <label class="pilihan"><input type="radio" name="mjk" value="L"> Laki-laki</label>
+            <label class="pilihan"><input type="radio" name="mjk" value="L" required> Laki-laki</label>
             <label class="pilihan"><input type="radio" name="mjk" value="P"> Perempuan</label>
         </div>
     </div>
     <div class="form-row">
         <label for="malmt">Alamat</label>
-        <input type="text" id="malmt" name="malmt" maxlength="50" placeholder="Masukkan alamat">
+        <input type="text" id="malmt" name="malmt" maxlength="50" placeholder="Masukkan alamat" required>
     </div>
     <div class="form-row">
         <label for="memail">E-mail</label>
-        <input type="text" id="memail" name="memail" maxlength="35" placeholder="contoh@email.com">
+        <input type="email" id="memail" name="memail" maxlength="35" placeholder="contoh@email.com" required>
     </div>
     <div class="form-row">
         <span class="form-label">Aktif Pada Sosial Media</span>
@@ -179,8 +217,8 @@
     </div>
     <div class="form-row">
         <label for="info">Mengetahui Web Ini Dari</label>
-        <select name="info" id="info">
-            <option selected>--pilih--</option>
+        <select name="info" id="info" required>
+            <option value="" selected>--pilih--</option>
             <option value="Web Udinus">Web Udinus</option>
             <option value="Surat Kabar">Surat Kabar</option>
             <option value="Teman Kerabat">Teman Kerabat</option>
@@ -189,7 +227,7 @@
     </div>
     <div class="form-row">
         <label for="pesan">Pesan</label>
-        <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda..."></textarea>
+        <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
     </div>
     <div class="form-actions">
         <button type="submit" class="btn btn-kirim">Kirim</button>

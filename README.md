@@ -1,15 +1,17 @@
 # Web Kelompok — UAS Dasar Komputasi
 
-Website statis 4 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk tugas UAS mata kuliah Dasar Komputasi. Dibuat sederhana menggunakan HTML dan CSS tanpa framework maupun build tool.
+Website statis 5 halaman bertema **Universitas Dian Nuswantoro (Udinus)** untuk tugas UAS mata kuliah Dasar Komputasi. Dibuat sederhana menggunakan HTML dan CSS tanpa framework maupun build tool.
 
 ## Fitur
 
+- **Font** halaman Home, Profil Anggota, Jadwal Kuliah, dan Gallery memakai Google Font **Poppins** (dengan fallback `Segoe UI`, Arial, sans-serif); halaman Buku Tamu memakai font sistem (`Segoe UI`, Arial, Helvetica, sans-serif) tanpa font eksternal.
 - **Header** dengan background awan biru (`awanbiru.jpg`) dan judul "Web Kelompok" di semua halaman.
-- **Navbar** yang sama di keempat halaman: Home, Riwayat Hidup, Buku Tamu, Jadwal Kuliah.
+- **Navbar** yang sama di kelima halaman: Home, Profil Anggota, Buku Tamu, Jadwal Kuliah, Gallery.
 - **Halaman Home** berisi profil singkat Udinus: apa itu Udinus, sejarah, lokasi kampus, fakultas, dan kontak.
-- **Halaman Riwayat Hidup** berisi biodata, makanan kesukaan, dan hobby dari 3 anggota kelompok.
+- **Halaman Profil Anggota** (`riwayat-hidup.html`) berisi biodata, makanan kesukaan, dan hobby dari 3 anggota kelompok.
 - **Halaman Buku Tamu** berisi form isian tamu yang sudah dirapikan.
 - **Halaman Jadwal Kuliah** berisi jadwal kuliah Semester 1 dalam satu tabel memanjang (Senin–Jumat).
+- **Halaman Gallery** (`gallery.html`) berisi 10 foto kampus Udinus dalam grid kartu bergambar.
 
 ## Struktur Folder
 
@@ -19,11 +21,23 @@ daskom-uas/
 ├── riwayat-hidup.html
 ├── buku-tamu.html
 ├── jadwal-kuliah.html
+├── gallery.html
 ├── awanbiru.jpg
 ├── fotoudinus.jpg
 ├── kampus-udinus.webp
 ├── img/
-│   └── A11.2026.16943.jpg
+│   ├── A11.2026.16942.jpeg
+│   ├── A11.2026.16943.jpg
+│   ├── A11.2026.16944.jpg
+│   └── galeri/
+│       ├── bengkel-koding.webp
+│       ├── kampus-kediri.webp
+│       ├── kampus-lombok.webp
+│       ├── kampus-semarang.webp
+│       ├── gedung-f.webp
+│       ├── laboratorium.webp
+│       ├── perpustakaan.webp
+│       └── studio-animasi.webp
 └── README.md
 ```
 
@@ -42,14 +56,14 @@ Halaman utama website. Menampilkan judul "Universitas Dian Nuswantoro" dan kartu
 
 ### `riwayat-hidup.html`
 
-Halaman biodata ketiga anggota kelompok. Setiap anggota ditampilkan dalam blok `.riwayat` berisi:
+Halaman **Profil Anggota** berisi biodata ketiga anggota kelompok. Ketiga kartu anggota ditampilkan **sejajar (side by side)** dalam container `.daftar-profil` (flexbox dengan `flex-wrap`) dan otomatis turun ke bawah jika layar sempit. Setiap kartu `.riwayat` berisi:
 
-- Foto anggota (`width="100" height="150"`).
-- Biodata dalam `<pre>` + `<font size=5>`: Nama, Alamat, RT/RW, Kelurahan, Kecamatan, Kota, Tempat & Tanggal Lahir, dan No. HP.
+- Foto profil bulat (`border-radius: 50%`, 140×140) di tengah kartu.
+- Biodata dalam tabel `.biodata`: Nama, Alamat, RT/RW, Kelurahan, Kecamatan, Kota, Tempat & Tanggal Lahir, dan No. HP.
 - **Makanan Kesukaan** (list `<ul>`).
 - **Hobby** (list bertingkat `<ol type="A">` dan `<ol type="I">`).
 
-Antar anggota dipisahkan oleh baris tanda `=` penuh selebar halaman (`<p class="garis-pemisah">`). Di dalam tiap anggota, biodata dan bagian makanan/hobby dipisahkan oleh `<hr color=black>`.
+Di dalam tiap kartu, biodata dan bagian makanan/hobby dipisahkan oleh `<hr color=black>`.
 
 Data anggota saat ini:
 
@@ -64,13 +78,14 @@ Halaman form buku tamu. Form dibungkus kartu di tengah halaman (`.form-container
 - Nama Lengkap (`mnama`, teks)
 - Jenis Kelamin (`mjk`, radio: Laki-laki / Perempuan)
 - Alamat (`malmt`, teks)
-- E-mail (`memail`, teks)
+- E-mail (`memail`, email)
 - Aktif Pada Sosial Media (checkbox: Facebook, Twitter, Whatsapp, Instagram, Path)
 - Mengetahui Web Ini Dari (`info`, dropdown)
 - Pesan (`pesan`, textarea)
 - Tombol **Kirim** (`type="submit"`) dan **Batal** (`type="reset"`)
+- Validasi bawaan browser: field wajib (`required`), format e-mail divalidasi, dan form responsif di layar HP.
 
-Catatan: form ini hanya tampilan, belum terhubung ke server atau database.
+Catatan: form ini hanya tampilan, belum terhubung ke server atau database (data yang dikirim hanya muncul sebagai query string di URL).
 
 ### `jadwal-kuliah.html`
 
@@ -96,9 +111,24 @@ Halaman jadwal kuliah Semester 1. Judul "Jadwal Kuliah" rata tengah, lalu satu t
 | Kamis | 10.20–12.00 | Fisika | H.5.3 |
 | Jumat | 12.30–14.10 | Pendidikan Agama Islam | Kulino |
 
+### `gallery.html`
+
+Halaman **Gallery Udinus** menampilkan 10 foto kampus dalam grid responsif (`.galeri-grid` dengan CSS Grid `auto-fit minmax(240px, 1fr)`). Setiap foto dibungkus kartu `<figure class="galeri-item">` dengan caption. Jika foto diklik, muncul **lightbox** untuk melihat foto ukuran besar beserta captionnya. Lightbox ini dibuat **tanpa JavaScript**, hanya memakai CSS `:target`, dan bisa ditutup lewat tombol × atau klik area gelap. Daftar foto:
+
+1. Gedung Utama Udinus (`fotoudinus.jpg`)
+2. Halaman Kampus Udinus Semarang (`kampus-udinus.webp`)
+3. Gedung Kampus Udinus Semarang (`img/galeri/kampus-semarang.webp`)
+4. Kampus Udinus Kediri (`img/galeri/kampus-kediri.webp`)
+5. Kampus Udinus Lombok (`img/galeri/kampus-lombok.webp`)
+6. Perpustakaan Digital Udinus (`img/galeri/perpustakaan.webp`)
+7. Laboratorium Komputer Udinus (`img/galeri/laboratorium.webp`)
+8. Studio Animasi & Broadcasting Udinus (`img/galeri/studio-animasi.webp`)
+9. Gedung F (`img/galeri/gedung-f.webp`)
+10. Coding Workshop / Bengkel Koding (`img/galeri/bengkel-koding.webp`)
+
 ### `awanbiru.jpg`
 
-Gambar background awan biru yang dipakai sebagai `background-image` pada bagian header (`.header`) di keempat halaman. Diatur dengan `background-size: 100% 100%` supaya melebar penuh mengikuti lebar header.
+Gambar background awan biru yang dipakai sebagai `background-image` pada bagian header (`.header`) di kelima halaman. Diatur dengan `background-size: 100% 100%` supaya melebar penuh mengikuti lebar header.
 
 ### `fotoudinus.jpg`
 
@@ -124,5 +154,4 @@ Dokumentasi proyek ini.
 
 ## Catatan
 
-- Foto Anggota 1 (`A11.2026.16944.jpg`) dan foto Anggota 3 (`foto-anggota-3.jpg`) belum ada di folder, sehingga gambarnya masih tampil sebagai gambar rusak.
-- Data Anggota 3 di `riwayat-hidup.html` masih berupa placeholder dan perlu diisi.
+- Foto seluruh anggota sudah tersedia: Anggota 1 (`img/A11.2026.16944.jpg`), Anggota 2 (`img/A11.2026.16943.jpg`), dan Anggota 3 (`img/A11.2026.16942.jpeg`).
